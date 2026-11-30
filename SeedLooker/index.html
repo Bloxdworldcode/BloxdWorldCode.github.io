@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeedLooker — World Explorer | BloxdWorldCode</title>
+  <link rel="icon" href="../favicon.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <aside id="sidebar">
+    <div class="top-nav">
+      <a href="/" id="back-link" class="back-btn">← Back to BWC</a>
+      <button class="btn-secondary small-btn" id="btn-share">🔗 Share</button>
+    </div>
+
+    <div class="brand">
+      <img src="../favicon.png" alt="BWC" onerror="this.style.display='none'" />
+      <h1>SeedLooker</h1>
+      <span class="badge">EXPLORER</span>
+    </div>
+
+    <div class="control-group">
+      <label for="seed-input">World Seed</label>
+      <input type="text" id="seed-input" value="BloxdElite2026" placeholder="Enter seed..." />
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-load">Load Seed</button>
+        <button class="btn-secondary" id="btn-random">🎲 Random</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="view-mode">Map Layer Mode</label>
+      <select id="view-mode">
+        <option value="surface">🌍 Surface Biomes & Elevation</option>
+        <option value="slice">⛏️ Underground Y-Slice (Caves & Ores)</option>
+      </select>
+    </div>
+
+    <div class="control-group disabled-group" id="y-slider-group">
+      <label for="y-level">
+        <span>Slice Depth (Y-Level)</span>
+        <span id="y-val" class="val-blue">Y = 16</span>
+      </label>
+      <input type="range" id="y-level" min="1" max="80" value="16" />
+    </div>
+
+    <div class="control-group">
+      <label for="scan-target">Radius Feature Scanner (2,500m)</label>
+      <div class="btn-row">
+        <select id="scan-target">
+          <option value="Mesa / Badlands">Mesa / Badlands</option>
+          <option value="Snow Peaks">Snow Peaks</option>
+          <option value="Dense Forest">Dense Forest</option>
+          <option value="Desert">Desert</option>
+          <option value="Diamond / Rare Ore">Diamond / Rare Ore (Y=12)</option>
+          <option value="Lava Pool">Underground Lava Pool (Y=8)</option>
+        </select>
+        <button class="btn-secondary" id="btn-scan" style="flex: 0.55;">🔍 Scan</button>
+      </div>
+      <div id="scan-results" class="scan-list"></div>
+    </div>
+
+    <div class="control-group">
+      <label>Jump to Coordinates (X, Z)</label>
+      <div class="btn-row">
+        <input type="number" id="jump-x" value="0" placeholder="X" />
+        <input type="number" id="jump-z" value="0" placeholder="Z" />
+        <button class="btn-secondary" id="btn-jump" style="flex: 0.6;">Go</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div><strong>Cursor Coords:</strong> <span id="hud-coords" class="val-green">0, 64, 0</span></div>
+      <div><strong>Chunk:</strong> <span id="hud-chunk">0, 0</span></div>
+      <div><strong>Detected:</strong> <span id="hud-biome" class="val-blue">Plains</span></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-copy-tp">📋 Copy TP Code</button>
+      <button class="btn-accent" id="btn-open-3d">🧊 Inspect 3D</button>
+    </div>
+
+    <div class="footer-note">
+      BloxdWorldCode • Shahadah Studios Elite
+    </div>
+  </aside>
+
+  <main id="map-wrapper">
+    <div id="hud-top">
+      <span><strong>Seed:</strong> <span id="top-seed" class="val-green">BloxdElite2026</span></span>
+      <span><strong>Center:</strong> <span id="top-center">0, 0</span></span>
+      <span><strong>Zoom:</strong> <span id="top-zoom">4.0x</span></span>
+    </div>
+    <canvas id="world-canvas"></canvas>
+    <div id="hud-bottom">Drag: Pan | Scroll: Zoom | Click: Lock Pin | Double-Click: Open 3D View</div>
+  </main>
+
+  <div id="modal-3d" class="hidden">
+    <div id="modal-3d-header">
+      <span id="modal-3d-title">3D Chunk Inspector (48×48 Area)</span>
+      <button id="btn-close-3d" class="btn-secondary small-btn">✕ Close 3D</button>
+    </div>
+    <div id="three-container"></div>
+    <div id="modal-3d-hint">Left-Click: Rotate | Right-Click: Pan | Scroll: Zoom</div>
+  </div>
+
+    <script>
+    window.addEventListener('error', (e) => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;bottom:50px;left:370px;background:#b91c1c;color:#fff;padding:10px 14px;border-radius:8px;z-index:9999;font-family:monospace;font-size:13px;';
+      box.textContent = 'SeedLooker Error: ' + e.message + ' (' + e.filename + ':' + e.lineno + ')';
+      document.body.appendChild(box);
+    });
+  </script>
+
+  <script type="module" src="./renderer2d.js"></script>
+</body>
+</html>
